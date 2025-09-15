@@ -80,7 +80,10 @@ export default function MessageFrom({ socket, username }: MessageFormProps) {
 
   return (
     <div className="relative">
-      <form onSubmit={handleSubmit} className="flex items-end space-x-2 sm:space-x-3">
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-end space-x-2 sm:space-x-3"
+      >
         {/* Message Input Container */}
         <div className="flex-1 relative">
           {/* Typing Indicator */}
@@ -134,7 +137,11 @@ export default function MessageFrom({ socket, username }: MessageFormProps) {
               }`}
               onClick={() => setShowEmojiPicker(!showEmojiPicker)}
             >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20">
+              <svg
+                className="w-4 h-4 sm:w-5 sm:h-5"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
                 <path
                   fillRule="evenodd"
                   d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.415-1.414 3 3 0 01-4.242 0 1 1 0 00-1.415 1.414 5 5 0 007.072 0z"
@@ -161,28 +168,24 @@ export default function MessageFrom({ socket, username }: MessageFormProps) {
 
       {/* Emoji Picker */}
       {showEmojiPicker && (
-        <div ref={emojiPickerRef} className="absolute bottom-16 right-0 sm:right-0 z-50">
+        <div
+          ref={emojiPickerRef}
+          className="absolute bottom-16 right-0 sm:right-0 z-50"
+        >
           <div className="bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden">
             <EmojiPicker
               onEmojiClick={handleEmojiClick}
-              width={window.innerWidth < 640 ? Math.min(280, window.innerWidth - 32) : 320}
+              width={
+                window.innerWidth < 640
+                  ? Math.min(280, window.innerWidth - 32)
+                  : 320
+              }
               height={window.innerWidth < 640 ? 350 : 400}
               previewConfig={{
                 showPreview: false,
               }}
               skinTonesDisabled
               searchDisabled={false}
-              categories={[
-                "suggested",
-                "smileys_people",
-                "animals_nature",
-                "food_drink",
-                "travel_places",
-                "activities",
-                "objects",
-                "symbols",
-                "flags",
-              ]}
             />
           </div>
         </div>

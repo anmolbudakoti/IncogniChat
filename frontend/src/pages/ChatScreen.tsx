@@ -6,10 +6,10 @@ import { useState } from "react";
 import { useSocket } from "../hooks/useSocket";
 
 export default function ChatScreen() {
-  const { socket, isConnected } = useSocket(import.meta.env.VITE_SOCKET_URL || 'http://localhost:3000');
+  const { socket, isConnected } = useSocket(import.meta.env.VITE_SOCKET_URL || 'https://incogni-chat-nine.vercel.app');
   const [username, setUsername] = useState<string>('');
   const [isJoined, setIsJoined] = useState(false);
-  const [showModal, setShowModal] = useState(false);
+  const [, setShowModal] = useState(false);
 
   // Show modal when connected but not joined
   const shouldShowModal = isConnected && !isJoined;
